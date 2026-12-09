@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import baseline1127 from "../compatibility/obsidian-1.12.7.json" with { type: "text" };
 import baseline1134 from "../compatibility/obsidian-1.13.4.json" with { type: "text" };
+import baseline1151 from "../compatibility/obsidian-1.15.1.json" with { type: "text" };
 import { AsarArchive } from "./asar";
 import { parseStrictFlags } from "./cli-flags";
 import { canonicalExistingPath, canonicalOutputPath } from "./path-safety";
@@ -251,7 +252,11 @@ async function baselineForApp(app: string): Promise<string> {
 }
 
 function baselineTexts(): string[] {
-  return [baseline1127 as unknown as string, baseline1134 as unknown as string];
+  return [
+    baseline1127 as unknown as string,
+    baseline1134 as unknown as string,
+    baseline1151 as unknown as string,
+  ];
 }
 
 async function toolingSourceIdentity(): Promise<unknown> {

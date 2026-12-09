@@ -1,0 +1,744 @@
+{
+  "anchors": [
+    {
+      "file": "app.js",
+      "id": "control-origin-constructor",
+      "length": 33,
+      "offset": 1257949,
+      "sha256": "67ea2da00fa1572c71246d28edf262d8c99170f1b8837ce94e223c5008ce13d7"
+    },
+    {
+      "file": "app.js",
+      "id": "control-request-helper-transport",
+      "length": 57,
+      "offset": 1258301,
+      "sha256": "0d0dfcd79ce289771c2c289f634931afa97ac21c6b213bb6fe3f8426bc15b316"
+    },
+    {
+      "file": "app.js",
+      "id": "control-request-preflight-flow",
+      "length": 46,
+      "offset": 1258205,
+      "sha256": "9e5ba71176ac7fc392f1166fadd3daa5b3346fbc5cbcfbf41e3c2d12aac83ec5"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-cli-registration-target",
+      "length": 23,
+      "offset": 212964,
+      "sha256": "570acdb87cf981f420342b06f0394d38dd7c6364832dd217a05b8f9b3171b246"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-cli-runtime-root",
+      "length": 45,
+      "offset": 178560,
+      "sha256": "cec5b49518d34c2e6c9cfce2996c3c0d59eb9cbec477408ab9b9ca2fe78589c7"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-cli-socket",
+      "length": 18,
+      "offset": 178607,
+      "sha256": "fe9f398713e8c9086222f9ed51cbacc7cf9316330a0d6baab23aaeb4cf99e5f6"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-renderer-export-contract",
+      "length": 29,
+      "offset": 177804,
+      "sha256": "f9e2a3d83cf865f670a4241f1b58d56d256426c2d63c19f78060d8607ff7d6a8"
+    },
+    {
+      "file": "app.js",
+      "id": "loopback-sync-development-endpoint",
+      "length": 14,
+      "offset": 3183561,
+      "sha256": "2e4f6310fd5870e033979d7263ad4675600335edf9fe0e537a1d7625e82e1e10"
+    },
+    {
+      "file": "index.html",
+      "id": "renderer-script-reference",
+      "length": 6,
+      "offset": 880,
+      "sha256": "e07d531ac040ce3f40e0ce632ac2a059d7cd60f20e61f78268ac3be015b3b28f"
+    },
+    {
+      "file": "starter.js",
+      "id": "starter-control-origin-constructor",
+      "length": 33,
+      "offset": 7995,
+      "sha256": "67ea2da00fa1572c71246d28edf262d8c99170f1b8837ce94e223c5008ce13d7"
+    },
+    {
+      "file": "starter.js",
+      "id": "starter-control-request-helper-transport",
+      "length": 57,
+      "offset": 8318,
+      "sha256": "97f8eb8c865e149411fc07b17c100325e53218e3235bb28b3c7414df32780c90"
+    },
+    {
+      "file": "app.js",
+      "id": "sync-network-constructor-bindings",
+      "length": 114,
+      "offset": 3183420,
+      "sha256": "7dbc0b2f83b7004a6d8c5ae0f9a1a425d0fa85c2ac2b7abe8c0ba6002317d685"
+    },
+    {
+      "file": "app.js",
+      "id": "sync-url-guard-websocket-flow",
+      "length": 198,
+      "offset": 3184886,
+      "sha256": "0306e935e3a114df4721c1fe0960eb7852d34afce68c595f51e65f26f54b1572"
+    },
+    {
+      "file": "app.js",
+      "id": "sync-websocket-host-authorization",
+      "length": 46,
+      "offset": 3184901,
+      "sha256": "6cbe82491a03c7d8520efb7070a92263a321ee122778d4a1310c0a6bda195d0c"
+    }
+  ],
+  "controlPlaneRequestHelpers": {
+    "app.js:Xr->n9(ZX+o)": 1,
+    "starter.js:f2->_t(Nt+a)": 1
+  },
+  "controlPlaneRouteLocations": {
+    "app.js:Xr:/publish/create": 1,
+    "app.js:Xr:/publish/delete": 1,
+    "app.js:Xr:/publish/list": 1,
+    "app.js:Xr:/publish/share/accept": 1,
+    "app.js:Xr:/publish/share/invite": 1,
+    "app.js:Xr:/publish/share/list": 1,
+    "app.js:Xr:/publish/share/remove": 1,
+    "app.js:Xr:/subscription/business": 1,
+    "app.js:Xr:/subscription/list": 1,
+    "app.js:Xr:/user/authtoken": 1,
+    "app.js:Xr:/user/info": 1,
+    "app.js:Xr:/user/signin": 1,
+    "app.js:Xr:/user/signout": 1,
+    "app.js:Xr:/vault/access": 1,
+    "app.js:Xr:/vault/create": 1,
+    "app.js:Xr:/vault/delete": 1,
+    "app.js:Xr:/vault/list": 1,
+    "app.js:Xr:/vault/migrate": 1,
+    "app.js:Xr:/vault/regions": 1,
+    "app.js:Xr:/vault/rename": 1,
+    "app.js:Xr:/vault/share/invite": 1,
+    "app.js:Xr:/vault/share/list": 1,
+    "app.js:Xr:/vault/share/remove": 1,
+    "starter.js:f2:/subscription/business": 1,
+    "starter.js:f2:/user/authtoken": 1,
+    "starter.js:f2:/user/info": 1,
+    "starter.js:f2:/user/signin": 1,
+    "starter.js:f2:/user/signout": 1,
+    "starter.js:f2:/vault/list": 1
+  },
+  "controlPlaneRoutes": {
+    "/publish/create": 1,
+    "/publish/delete": 1,
+    "/publish/list": 1,
+    "/publish/share/accept": 1,
+    "/publish/share/invite": 1,
+    "/publish/share/list": 1,
+    "/publish/share/remove": 1,
+    "/subscription/business": 2,
+    "/subscription/list": 1,
+    "/user/authtoken": 2,
+    "/user/info": 2,
+    "/user/signin": 2,
+    "/user/signout": 2,
+    "/vault/access": 1,
+    "/vault/create": 1,
+    "/vault/delete": 1,
+    "/vault/list": 2,
+    "/vault/migrate": 1,
+    "/vault/regions": 1,
+    "/vault/rename": 1,
+    "/vault/share/invite": 1,
+    "/vault/share/list": 1,
+    "/vault/share/remove": 1
+  },
+  "id": "obsidian-macos-1.15.1",
+  "javaScriptFiles": {
+    "app.js": {
+      "bytes": 3365654,
+      "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31"
+    },
+    "enhance.js": {
+      "bytes": 12681,
+      "sha256": "d35a4372e1d38730a17b62c0a1d343b466c30d25757f551230166ed7f6b61df5"
+    },
+    "help.js": {
+      "bytes": 401432,
+      "sha256": "f0fba0dcfcc39b23192e3b2cda6028c23812d37e2f6b14a0dcea4995c19f7f96"
+    },
+    "i18n.js": {
+      "bytes": 135998,
+      "sha256": "3b67abd7140226a2acf71b96b7bb6b3e630e8297340eff958cb15f1cabcfed87"
+    },
+    "lib/codemirror/cm-addons.js": {
+      "bytes": 58679,
+      "sha256": "fa370184a49e72482751cbdd253ad7821ec11ce1e92da39f0a232568504334b1"
+    },
+    "lib/codemirror/codemirror.js": {
+      "bytes": 400161,
+      "sha256": "2150c2e30dcc28427b0cacb31c8073e2f8cdbeb1b03d61214a7200809bf21a43"
+    },
+    "lib/codemirror/markdown.js": {
+      "bytes": 45355,
+      "sha256": "f641c72b50b415698ce6fc1bdcf717a0dae090c2bfe77d663e169bdf2337059e"
+    },
+    "lib/codemirror/meta.min.js": {
+      "bytes": 12792,
+      "sha256": "97f787318cca86f26348148ed84ed2510b190a868b86363adb24cdd78a33fcfb"
+    },
+    "lib/codemirror/modes.min.js": {
+      "bytes": 562656,
+      "sha256": "016713740d2428f9686a173cb4614c3a611ace8a9a25db8dab4ed30e9c77a745"
+    },
+    "lib/codemirror/overlay.js": {
+      "bytes": 3099,
+      "sha256": "4f158e3ba838c18621c62a8f42524db718f75974c6ad042bf9e9b828e35e0155"
+    },
+    "lib/codemirror/vim.js": {
+      "bytes": 255943,
+      "sha256": "785c33da8ceaba34c91647cfe6279fa14e40d88eae33013f13106d3835ea6b4d"
+    },
+    "lib/defuddle.full.js": {
+      "bytes": 750220,
+      "sha256": "6860b24acdc776a32d3aea78f90e5cb8cea2488b144321f0c06fc8cc8c418128"
+    },
+    "lib/i18next.min.js": {
+      "bytes": 41340,
+      "sha256": "7980f21b960a94e89dd35cbc429be1f25eaf4a76220d96252d83b0c70301de4f"
+    },
+    "lib/mathjax/obsidian-mathjax.js": {
+      "bytes": 1139224,
+      "sha256": "ac00d774192009417b8fa50412f4b27f94426014e7526fe1151276a9784de965"
+    },
+    "lib/moment.min.js": {
+      "bytes": 375043,
+      "sha256": "b19e17770b1673aca44065e7dc2c393d306559871b99bfe885a0d10d4f2798cf"
+    },
+    "lib/pdfjs/pdf.min.mjs": {
+      "bytes": 566729,
+      "sha256": "f298004f6e2f4e67faab473513f322edc506295968e96b50041cb1a69ea90279"
+    },
+    "lib/pdfjs/pdf.viewer.min.mjs": {
+      "bytes": 488821,
+      "sha256": "7060308a7ffa11ab3112458ec58f740eb90643849beeaa6d9c9ff4441e9d35af"
+    },
+    "lib/pdfjs/pdf.worker.min.mjs": {
+      "bytes": 1130698,
+      "sha256": "0235bc7b0c7822334edb2f82eb2ffc7954b971e4c7e57acca4703f6c2555efe4"
+    },
+    "lib/pdfjs/wasm/openjpeg_nowasm_fallback.js": {
+      "bytes": 462316,
+      "sha256": "53c228428a8861035a34738966af263fc9d4cee6df25a0ad942af947469a0bd9"
+    },
+    "lib/pele.min.js": {
+      "bytes": 733670,
+      "sha256": "0b0a46c57a5a6971670c09f5ec4066705bd78505f90fd11adf6260325efa0910"
+    },
+    "lib/pixi.min.js": {
+      "bytes": 487134,
+      "sha256": "842814b22c348dcdab381ffb79da3763ff0672271f60f09dababa52656fd31b8"
+    },
+    "lib/prism.min.js": {
+      "bytes": 576531,
+      "sha256": "9389ca2110991b037228c190018c94abcf25d1af0ad32fc51b78263660acbddb"
+    },
+    "lib/readability.js": {
+      "bytes": 32556,
+      "sha256": "b17dea4bd122b5f0c32b6d55801607ea1492292f14aba9d97448f1fde395a2ef"
+    },
+    "lib/reveal/reveal.js": {
+      "bytes": 118912,
+      "sha256": "aa1bbbf2617b23a623b23612cb3c5bdb63de512e652bf20fcfa832b045d37844"
+    },
+    "lib/scrypt.js": {
+      "bytes": 17877,
+      "sha256": "437b12082063e4d09d2e3704a9fcb398feaef4978e9c4969bfb1d00cfd433676"
+    },
+    "lib/turndown.js": {
+      "bytes": 10697,
+      "sha256": "f552fd2818a9d3c0ad6fa9f47524c52b4966a9d9a31e68cfaf05196c6cd773f2"
+    },
+    "main.js": {
+      "bytes": 220175,
+      "sha256": "267cc5a48f7c5135bd77fcc408b3f2b70c6ab36490b0325d6c91dab6ac1e21c9"
+    },
+    "quicklook.js": {
+      "bytes": 634942,
+      "sha256": "33ec89fb1317fa535067d03d8752f55e658cb4b4b9adc17736490f4d689de990"
+    },
+    "sim.js": {
+      "bytes": 17868,
+      "sha256": "d4575fb8fd206df86660a403867e868f422d65cf61a876c594f8956defdbecec"
+    },
+    "starter.js": {
+      "bytes": 454909,
+      "sha256": "82db2d18168baf83494ce32c647bef65d806e7dcfd7a9b1851115f9dd707b40f"
+    },
+    "worker.js": {
+      "bytes": 197865,
+      "sha256": "3854beb526277c067a9f2c20c2660f00e7064ac88f5a92c0fc1fe743a14da05c"
+    }
+  },
+  "keyFiles": {
+    "app.js": {
+      "bytes": 3365654,
+      "sha256": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31"
+    },
+    "index.html": {
+      "bytes": 7415,
+      "sha256": "31dde6707f662911c0555b4f2cf0f3018d9c6ac3578d30b72a779c51509006f3"
+    },
+    "main.js": {
+      "bytes": 220175,
+      "sha256": "267cc5a48f7c5135bd77fcc408b3f2b70c6ab36490b0325d6c91dab6ac1e21c9"
+    },
+    "package.json": {
+      "bytes": 260,
+      "sha256": "99b556c723be3df6cd3acd135503b3d70743d155ad9de7676aec7f01360f7c42"
+    }
+  },
+  "networkConstructors": {
+    "app.js:binding:HA=window.WebSocket": 1,
+    "app.js:binding:n9=window.fetch": 1,
+    "app.js:binding:wW=window.URL": 1,
+    "app.js:call:fetch": 8,
+    "app.js:call:n9[window.fetch]": 3,
+    "app.js:new:HA[window.WebSocket]": 1,
+    "app.js:new:URL": 13,
+    "app.js:new:wW[window.URL]": 2,
+    "app.js:read:URL.prototype.hostname": 1,
+    "app.js:read:hostname": 2,
+    "app.js:read:window.URL": 1,
+    "enhance.js:new:URL": 1,
+    "enhance.js:new:XMLHttpRequest": 1,
+    "help.js:call:fetch": 2,
+    "help.js:new:URL": 1,
+    "lib/defuddle.full.js:new:URL": 26,
+    "lib/defuddle.full.js:read:hostname": 15,
+    "lib/defuddle.full.js:read:window.fetch": 1,
+    "lib/mathjax/obsidian-mathjax.js:new:URL": 2,
+    "lib/pdfjs/pdf.min.mjs:call:fetch": 3,
+    "lib/pdfjs/pdf.min.mjs:new:URL": 9,
+    "lib/pdfjs/pdf.min.mjs:new:XMLHttpRequest": 2,
+    "lib/pdfjs/pdf.viewer.min.mjs:new:URL": 6,
+    "lib/pdfjs/pdf.worker.min.mjs:call:fetch": 2,
+    "lib/pdfjs/pdf.worker.min.mjs:new:URL": 6,
+    "lib/pdfjs/pdf.worker.min.mjs:new:XMLHttpRequest": 1,
+    "lib/pdfjs/wasm/openjpeg_nowasm_fallback.js:call:fetch": 1,
+    "lib/pdfjs/wasm/openjpeg_nowasm_fallback.js:new:URL": 2,
+    "lib/pele.min.js:new:URL": 1,
+    "lib/pele.min.js:read:hostname": 2,
+    "lib/pixi.min.js:call:fetch": 3,
+    "lib/pixi.min.js:read:hostname": 42,
+    "lib/readability.js:new:URL": 1,
+    "lib/reveal/reveal.js:new:URL": 1,
+    "main.js:call:r.net.fetch[electron.net.fetch]": 1,
+    "main.js:call:r.net.request[electron.net.request]": 1,
+    "main.js:new:URL": 2,
+    "main.js:read:r.net.fetch[electron.net.fetch]": 1,
+    "main.js:read:r.net.request[electron.net.request]": 1,
+    "quicklook.js:new:URL": 3,
+    "quicklook.js:new:XMLHttpRequest": 1,
+    "quicklook.js:read:window.URL": 1,
+    "starter.js:binding:_t=window.fetch": 1,
+    "starter.js:call:_t[window.fetch]": 2,
+    "starter.js:call:fetch": 3,
+    "starter.js:new:URL": 1
+  },
+  "officialDmgSha256": "e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4",
+  "patchIncisions": [
+    {
+      "file": "app.js",
+      "id": "control-origin-constructor",
+      "length": 33,
+      "offset": 1257949,
+      "replacement": "control-host",
+      "sha256": "67ea2da00fa1572c71246d28edf262d8c99170f1b8837ce94e223c5008ce13d7"
+    },
+    {
+      "file": "app.js",
+      "id": "sync-websocket-host-authorization",
+      "length": 46,
+      "offset": 3184901,
+      "replacement": "data-host-guard",
+      "sha256": "6cbe82491a03c7d8520efb7070a92263a321ee122778d4a1310c0a6bda195d0c"
+    },
+    {
+      "file": "starter.js",
+      "id": "starter-control-origin-constructor",
+      "length": 33,
+      "offset": 7995,
+      "replacement": "control-host",
+      "sha256": "67ea2da00fa1572c71246d28edf262d8c99170f1b8837ce94e223c5008ce13d7"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-cli-socket",
+      "length": 18,
+      "offset": 178607,
+      "replacement": "cli-socket",
+      "sha256": "fe9f398713e8c9086222f9ed51cbacc7cf9316330a0d6baab23aaeb4cf99e5f6"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-cli-runtime-root",
+      "length": 45,
+      "offset": 178560,
+      "replacement": "cli-runtime-home",
+      "sha256": "cec5b49518d34c2e6c9cfce2996c3c0d59eb9cbec477408ab9b9ca2fe78589c7"
+    },
+    {
+      "file": "main.js",
+      "id": "desktop-cli-registration",
+      "length": 83,
+      "offset": 212906,
+      "replacement": "cli-registration",
+      "sha256": "1bf0977a1ad27a5ee9f1fee562cb28d88ebd2865ea70206e90d5bdb7e1a4be02"
+    }
+  ],
+  "rendererVersion": "1.15.1",
+  "runtimeContract": {
+    "rendererDevModeArgument": null,
+    "wrapperRendererArguments": 2
+  },
+  "schemaVersion": 6,
+  "sourceAppTree": {
+    "directories": 333,
+    "entries": 632,
+    "fileBytes": 550312498,
+    "files": 285,
+    "formatVersion": 1,
+    "sha256": "81b8e3205786cb2a21c167a66756fee5494b3af586d5a926d9555139f54ba6c8",
+    "symlinks": 14
+  },
+  "sourceAsarSha256": "42bf7f34782752f159d63c17ac6bac4ad01dd55709578f9879f76f8295abb2eb",
+  "sourceMacOSCodeInventory": {
+    "entries": [
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "."
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Electron Framework.framework"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libEGL.dylib"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libGLESv2.dylib"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libffmpeg.dylib"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Electron Framework.framework/Versions/A/Libraries/libvk_swiftshader.dylib"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Mantle.framework"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Mantle.framework/Versions/A/Mantle"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Obsidian Helper (GPU).app"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Obsidian Helper (GPU).app/Contents/MacOS/Obsidian Helper (GPU)"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Obsidian Helper (Plugin).app"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Obsidian Helper (Plugin).app/Contents/MacOS/Obsidian Helper (Plugin)"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Obsidian Helper (Renderer).app"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Obsidian Helper (Renderer).app/Contents/MacOS/Obsidian Helper (Renderer)"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Obsidian Helper.app"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Obsidian Helper.app/Contents/MacOS/Obsidian Helper"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/ReactiveObjC.framework"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/ReactiveObjC.framework/Versions/A/ReactiveObjC"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/Frameworks/Squirrel.framework"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/MacOS/Obsidian"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/MacOS/obsidian-cli"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/PlugIns/ObsidianQuickLook.appex"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/PlugIns/ObsidianQuickLook.appex/Contents/MacOS/ObsidianQuickLook"
+      },
+      {
+        "architectures": [],
+        "kind": "bundle",
+        "path": "Contents/PlugIns/ObsidianQuickLook.appex/Contents/XPCServices/ObsidianQuickLookLinks.xpc"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/PlugIns/ObsidianQuickLook.appex/Contents/XPCServices/ObsidianQuickLookLinks.xpc/Contents/MacOS/ObsidianQuickLookLinks"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Resources/app.asar.unpacked/node_modules/btime/binding.node"
+      },
+      {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "kind": "mach-o",
+        "path": "Contents/Resources/app.asar.unpacked/node_modules/get-fonts/binding.node"
+      }
+    ],
+    "formatVersion": 1,
+    "sha256": "9ba9f2d548701f74281f6b80321af67f063ded6fa95aa34afae82303e7789722"
+  },
+  "sourceWrapperAsarSha256": "0bac4f2447a262757a5e19b54cbaba5e77344d4dd0f6cb7129113f4d42073ad1",
+  "syncInboundOperations": {
+    "app.js:pong": 1,
+    "app.js:push": 1,
+    "app.js:ready": 1
+  },
+  "syncMessageShapeLocations": {
+    "app.js:deleted(op,suppressrenames)": 1,
+    "app.js:history(op,path,last)": 1,
+    "app.js:init(op,token,id,keyhash,version,initial,device,encryption_version)": 1,
+    "app.js:ping(op)": 1,
+    "app.js:pull(op,uid)": 1,
+    "app.js:purge(op)": 1,
+    "app.js:push(op,path,relatedpath,extension,hash,ctime,mtime,folder,deleted)": 1,
+    "app.js:push(op,path,relatedpath,extension,hash,ctime,mtime,folder,deleted,size,pieces)": 1,
+    "app.js:restore(op,uid)": 1,
+    "app.js:size(op)": 1,
+    "app.js:usernames(op)": 1
+  },
+  "syncMessageShapes": {
+    "deleted(op,suppressrenames)": 1,
+    "history(op,path,last)": 1,
+    "init(op,token,id,keyhash,version,initial,device,encryption_version)": 1,
+    "ping(op)": 1,
+    "pull(op,uid)": 1,
+    "purge(op)": 1,
+    "push(op,path,relatedpath,extension,hash,ctime,mtime,folder,deleted)": 1,
+    "push(op,path,relatedpath,extension,hash,ctime,mtime,folder,deleted,size,pieces)": 1,
+    "restore(op,uid)": 1,
+    "size(op)": 1,
+    "usernames(op)": 1
+  },
+  "syncOperationLocations": {
+    "app.js:deleted": 1,
+    "app.js:history": 1,
+    "app.js:init": 1,
+    "app.js:ping": 1,
+    "app.js:pull": 1,
+    "app.js:purge": 1,
+    "app.js:push": 2,
+    "app.js:restore": 1,
+    "app.js:size": 1,
+    "app.js:usernames": 1,
+    "lib/codemirror/modes.min.js:keyword": 1
+  },
+  "syncOperations": {
+    "deleted": 1,
+    "history": 1,
+    "init": 1,
+    "keyword": 1,
+    "ping": 1,
+    "pull": 1,
+    "purge": 1,
+    "push": 2,
+    "restore": 1,
+    "size": 1,
+    "usernames": 1
+  },
+  "unpackedJavaScriptFiles": {
+    "app.asar.unpacked/node_modules/btime/index.js": {
+      "bytes": 1726,
+      "sha256": "7ade5c334d6eb8a2e5ef8b6d52c5396641903af30c3c2ceda5e4934e3b88f35c"
+    },
+    "app.asar.unpacked/node_modules/get-fonts/index.js": {
+      "bytes": 115,
+      "sha256": "b44255cd3525bf6596a184d6d4db62c54be16826ac35c9384ead5f6a815a1b47"
+    }
+  },
+  "unpackedJavaScriptReview": {
+    "status": "reviewed",
+    "reviewedPaths": [
+      "app.asar.unpacked/node_modules/btime/index.js",
+      "app.asar.unpacked/node_modules/get-fonts/index.js"
+    ]
+  },
+  "wrapperIncisions": [
+    {
+      "file": "main.js",
+      "id": "wrapper-profile-bootstrap",
+      "length": 1022,
+      "offset": 996,
+      "replacement": "profile-bootstrap",
+      "sha256": "e3136fcfce4c5cc87edafb0d211ccc729010be525e77b63684a0a05a9023c369"
+    },
+    {
+      "file": "main.js",
+      "id": "wrapper-updater-disable",
+      "length": 111,
+      "offset": 2487,
+      "replacement": "disable-updater",
+      "sha256": "6eba3945839fcbc7bcb6eff441771136f6f4de00a2879b293d2de915da42eb6c"
+    },
+    {
+      "file": "main.js",
+      "id": "wrapper-embedded-renderer",
+      "length": 172,
+      "offset": 12560,
+      "replacement": "embedded-renderer-only",
+      "sha256": "8b7693e5a09af7e0565b0d631da921d1e6b6f8acb0c2a91641d3359303dfe748"
+    }
+  ]
+}

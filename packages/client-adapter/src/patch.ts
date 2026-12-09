@@ -217,7 +217,12 @@ function rendererReplacement(
     replacement = JSON.stringify(new URL(options.controlOrigin).host);
   } else if (kind === "data-host-guard") {
     if (!options) throw new Error("Data-host incision requires endpoint options");
-    replacement = `u.host!==${JSON.stringify(parseDataHost(options.dataHost).host)}`;
+    const guard = `u.host!==${JSON.stringify(parseDataHost(options.dataHost).host)}`;
+    // The class-based renderer has a shorter guard. Its adjacent hostname
+    // lookup is used only by that guard and provides room for the exact host.
+    replacement = original.toString("utf8") === ',p=Gse.call(u);if(!RSe.call(p,".obsidian.md"))'
+      ? `;if(${guard})`
+      : guard;
   } else if (kind === "cli-socket") {
     replacement = BLACKGLASS_CLI_SOCKET_NAME;
   } else if (kind === "cli-runtime-home") {
@@ -239,9 +244,10 @@ function rendererReplacement(
 function assertControlHostContext(source: Buffer, offset: number, length: number): void {
   const prefix = source.subarray(Math.max(0, offset - 13), offset).toString("utf8");
   const suffix = source.subarray(offset + length, offset + length + 12).toString("utf8");
-  if (!prefix.endsWith('"https://"+[') || !suffix.startsWith('].join(".")')) {
-    throw new Error("Reviewed control-host incision is not inside the expected HTTPS constructor");
-  }
+  if (prefix.endsWith('"https://"+[') && suffix.startsWith('].join(".")')) return;
+  const original = source.subarray(offset, offset + length).toString("utf8");
+  if (prefix.endsWith('"https://"+') && original === '["api","obsidian","md"].join(".")') return;
+  throw new Error("Reviewed control-host incision is not inside the expected HTTPS constructor");
 }
 
 export function canonicalAdapterOptions(options: AdapterOptions): AdapterOptions {

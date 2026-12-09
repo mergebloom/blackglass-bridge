@@ -67,6 +67,7 @@ cp -R -- "$root/node_modules" "$build_root/node_modules"
 
 baseline_1127=$(shasum -a 256 "$root/compatibility/obsidian-1.12.7.json" | awk '{print $1}')
 baseline_1134=$(shasum -a 256 "$root/compatibility/obsidian-1.13.4.json" | awk '{print $1}')
+baseline_1151=$(shasum -a 256 "$root/compatibility/obsidian-1.15.1.json" | awk '{print $1}')
 
 targets=(
   "macos-arm64|bun-darwin-arm64|macOS|arm64"
@@ -92,7 +93,7 @@ for target in "${targets[@]}"; do
   chmod 0755 "$binary"
   binary_sha=$(shasum -a 256 "$binary" | awk '{print $1}')
   bun -e '
-    const [path, version, revision, binary, binarySha, first, second, toolingSource, operatingSystem, architecture] = Bun.argv.slice(1);
+    const [path, version, revision, binary, binarySha, first, second, third, toolingSource, operatingSystem, architecture] = Bun.argv.slice(1);
     await Bun.write(path, JSON.stringify({
       schemaVersion: 3,
       name: "blackglass-bridge",
@@ -105,9 +106,10 @@ for target in "${targets[@]}"; do
       embeddedCompatibilityBaselines: [
         { rendererVersion: "1.12.7", sha256: first },
         { rendererVersion: "1.13.4", sha256: second },
+        { rendererVersion: "1.15.1", sha256: third },
       ],
     }, null, 2) + "\n");
-  ' "$manifest" "$version" "$revision" "$base" "$binary_sha" "$baseline_1127" "$baseline_1134" "$tooling_source" "$operating_system" "$architecture"
+  ' "$manifest" "$version" "$revision" "$base" "$binary_sha" "$baseline_1127" "$baseline_1134" "$baseline_1151" "$tooling_source" "$operating_system" "$architecture"
 
   staging=$(mktemp -d "${TMPDIR:-/tmp}/blackglass-bridge-release.XXXXXX")
   cp -- "$binary" "$manifest" "$root/LICENSE" "$root/docs/bridge-cli.md" "$staging/"

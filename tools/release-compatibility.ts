@@ -1426,26 +1426,31 @@ export function collectInboundSyncOperations(input: string): string[] {
       cursor,
       nextPrototype === -1 ? Math.min(input.length, cursor + 32_768) : nextPrototype,
     );
-    const operationVariable = /\bvar\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*[A-Za-z_$][A-Za-z0-9_$]*\.op\b/u.exec(handler)?.[1];
-    if (operationVariable) {
-      const escaped = escapeRegExp(operationVariable);
-      const literalFirst = new RegExp(
-        `(["'])([A-Za-z][A-Za-z0-9_-]{0,63})\\1\\s*===\\s*${escaped}\\b`,
-        "g",
-      );
-      const variableFirst = new RegExp(
-        `\\b${escaped}\\s*===\\s*(["'])([A-Za-z][A-Za-z0-9_-]{0,63})\\1`,
-        "g",
-      );
-      for (const pattern of [literalFirst, variableFirst]) {
-        for (const match of handler.matchAll(pattern)) {
-          if (match[2]) operations.push(match[2]);
-        }
-      }
-    }
+    operations.push(...collectInboundOperationComparisons(handler));
     cursor = nextPrototype === -1 ? input.length : nextPrototype;
   }
+  if (/\bonMessage\s*\(/u.test(input)) {
+    const source = ts.createSourceFile("renderer.js", input, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+    visit(source, (node) => {
+      if (
+        ts.isMethodDeclaration(node) && ts.isClassLike(node.parent) &&
+        ts.isIdentifier(node.name) && node.name.text === "onMessage" && node.body
+      ) {
+        operations.push(...collectInboundOperationComparisons(node.body.getText(source)));
+      }
+    });
+  }
   return operations;
+}
+
+function collectInboundOperationComparisons(handler: string): string[] {
+  const operationVariable = /\b(?:var|let|const)\s+([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*[A-Za-z_$][A-Za-z0-9_$]*\.op\b/u.exec(handler)?.[1];
+  if (!operationVariable) return [];
+  const escaped = escapeRegExp(operationVariable);
+  const literal = `(["'])([A-Za-z][A-Za-z0-9_-]{0,63})\\1`;
+  const literalFirst = new RegExp(`${literal}\\s*===\\s*${escaped}\\b`, "gu");
+  const variableFirst = new RegExp(`\\b${escaped}\\s*===\\s*${literal}`, "gu");
+  return [literalFirst, variableFirst].flatMap((pattern) => collectMatches(handler, pattern, 2));
 }
 
 function escapeRegExp(value: string): string {

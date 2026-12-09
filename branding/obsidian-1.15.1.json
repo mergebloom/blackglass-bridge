@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "blackglass-branding-1.15.1",
+  "rendererVersion": "1.15.1",
+  "rendererAsarSha256": "42bf7f34782752f159d63c17ac6bac4ad01dd55709578f9879f76f8295abb2eb",
+  "sourceFiles": {
+    "main.js": "267cc5a48f7c5135bd77fcc408b3f2b70c6ab36490b0325d6c91dab6ac1e21c9",
+    "app.js": "31c39502ad7ca49b003ea3fb2fef5889b00160c0290e548e3cc5c6506b8c4d31",
+    "starter.js": "82db2d18168baf83494ce32c647bef65d806e7dcfd7a9b1851115f9dd707b40f",
+    "icon.png": "eb979906d8258fc9ea69548a8f743f2480e99790354e0de39aa18720675b39d8"
+  },
+  "incisions": [
+    {
+      "id": "application-menu",
+      "file": "main.js",
+      "offset": 191801,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "about-menu",
+      "file": "main.js",
+      "offset": 191834,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "about-dialog",
+      "file": "main.js",
+      "offset": 191959,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "about-copy",
+      "file": "main.js",
+      "offset": 192168,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "hide-menu",
+      "file": "main.js",
+      "offset": 192321,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "quit-menu",
+      "file": "main.js",
+      "offset": 192443,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "about-panel",
+      "file": "main.js",
+      "offset": 217366,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "application-name-bootstrap",
+      "file": "main.js",
+      "offset": 217321,
+      "length": 26,
+      "sha256": "e042fe5a1fb05d3b5433f5a7d92a2b0de3304a0aeefc481cda26ab6fb5ddfd09",
+      "replacement": "application-name-bootstrap"
+    },
+    {
+      "id": "dock-icon",
+      "file": "main.js",
+      "offset": 217533,
+      "length": 22,
+      "sha256": "1acc0ae459cb8b516e240baea1cda96b56360e34f832c5d25a8033e991703fee",
+      "replacement": "dock-icon"
+    },
+    {
+      "id": "account-manage-url",
+      "file": "app.js",
+      "offset": 3067716,
+      "length": 13,
+      "sha256": "9b25b27770f55defbb9ca7ef3833b4b0f416bf60c4d7e1360995b1b1edbd3056",
+      "replacement": "account-url"
+    },
+    {
+      "id": "document-title-1",
+      "file": "app.js",
+      "offset": 2497096,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "document-title-2",
+      "file": "app.js",
+      "offset": 2908642,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "main-window-title",
+      "file": "app.js",
+      "offset": 3365555,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "starter-title",
+      "file": "starter.js",
+      "offset": 416752,
+      "length": 8,
+      "sha256": "9db22d416e293660fbf7496b7bfaa3823852666eda0cb7373d099a0b7278e193",
+      "replacement": "caption"
+    },
+    {
+      "id": "onboarding-vault-description",
+      "file": "main.js",
+      "offset": 63874,
+      "length": 43,
+      "sha256": "ce54d6fb49a565c5c3a620b3438d4cca32ed2dc0c18c697a3de55f0530f9d9e8",
+      "replacement": "onboarding-vault-description"
+    },
+    {
+      "id": "onboarding-sync-title",
+      "file": "main.js",
+      "offset": 63946,
+      "length": 29,
+      "sha256": "e6911324cbbbc2d2167ca9cba1a0c192fc70cd79490caee0ca6caa6777670953",
+      "replacement": "onboarding-sync-title"
+    },
+    {
+      "id": "onboarding-logo",
+      "file": "starter.js",
+      "offset": 448541,
+      "length": 50,
+      "sha256": "cf86aa60ea4b39c29d757d6ffbaaf8c6859cf717cab977220d7ef574647ff82c",
+      "replacement": "onboarding-logo"
+    },
+    {
+      "id": "onboarding-wordmark",
+      "file": "starter.js",
+      "offset": 448592,
+      "length": 58,
+      "sha256": "36f75bb0cf396f5cd5e88033387b8b03cbe7fe50ed239c1f93d6ffccd49b98eb",
+      "replacement": "onboarding-wordmark"
+    }
+  ]
+}

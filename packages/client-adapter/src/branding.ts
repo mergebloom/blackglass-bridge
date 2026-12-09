@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import plan1127Text from "../../../branding/obsidian-1.12.7.json" with { type: "text" };
 import plan1134Text from "../../../branding/obsidian-1.13.4.json" with { type: "text" };
+import plan1151Text from "../../../branding/obsidian-1.15.1.json" with { type: "text" };
 import { AsarArchive, replacePackedAsarEntry } from "../../../tools/asar";
 
 export const BLACKGLASS_CAPTION = "Blackglass" as const;
@@ -39,6 +40,7 @@ export interface BrandingReport {
 const plans = [
   parsePlan(plan1127Text as unknown as string),
   parsePlan(plan1134Text as unknown as string),
+  parsePlan(plan1151Text as unknown as string),
 ];
 
 export function brandingPlanForSource(rendererVersion: string, rendererAsarSha256: string): BrandingPlan | undefined {
@@ -97,8 +99,11 @@ function applyIncisions(source: Buffer, adapted: Buffer, incisions: BrandingInci
 
 function replacement(original: Buffer, kind: BrandingReplacement, controlOrigin: string): string {
   if (kind === "caption") return BLACKGLASS_CAPTION;
-  if (kind === "account-url") return `${controlOrigin}/account`;
   const source = original.toString("utf8");
+  if (kind === "account-url") {
+    const accountUrl = `${controlOrigin}/account`;
+    return /^[A-Za-z_$][\w$]*\("account"\)$/u.test(source) ? JSON.stringify(accountUrl) : accountUrl;
+  }
   if (kind === "onboarding-logo" && source.startsWith('createDiv("splash-brand-logo").appendChild(')) {
     return `createEl("img",{cls:"splash-brand-logo",attr:{src:"icon.png",width:"128",height:"128",alt:${JSON.stringify(BLACKGLASS_CAPTION)}}})`;
   }
@@ -134,7 +139,7 @@ function inspectReviewedBranding(output: Buffer, plan: BrandingPlan, iconSha256:
       count(main, BLACKGLASS_CAPTION) < 8 || count(app, BLACKGLASS_CAPTION) < 3 ||
       !app.includes(`window.open(${JSON.stringify(accountManagementUrl)})`) ||
       !starter.includes('src:"icon.png"') || count(starter, BLACKGLASS_CAPTION) < 3 ||
-      (plan.rendererVersion === "1.13.4" &&
+      (plan.incisions.some((incision) => incision.replacement === "onboarding-vault-description") &&
         (!main.includes("Create a new Blackglass vault under a folder.") ||
          !main.includes("Open vault from Blackglass Sync")))) {
     throw new Error("Generated renderer does not satisfy the reviewed branding contract");

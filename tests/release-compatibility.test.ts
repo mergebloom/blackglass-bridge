@@ -34,6 +34,18 @@ const anchors: CompatibilityAnchor[] = [
 ];
 
 describe("release compatibility baseline", () => {
+  test("finds inbound operations in class-based Sync handlers", () => {
+    const source = rendererArchive(
+      'class Sync{onMessage(event){const message=JSON.parse(event.data);' +
+        'const operation=message.op;if(operation==="ready")return;' +
+        'if("push"===operation)return;}other(){const operation=event.op;if(operation==="skip")return;}}',
+    );
+    expect(discoverRendererRelease(source, []).syncInboundOperations).toEqual({
+      "app.js:push": 1,
+      "app.js:ready": 1,
+    });
+  });
+
   test("rejects noncanonical renderer semantic versions", () => {
     for (const version of [
       "01.12.7",
