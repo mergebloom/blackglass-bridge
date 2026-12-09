@@ -15,15 +15,26 @@ const CODE_BUNDLE_SUFFIXES = [
   ".xpc",
 ] as const;
 
-const MACH_O_MAGICS = new Set([
-  "cafebabe",
-  "cafebabf",
-  "cefaedfe",
-  "cffaedfe",
-  "feedface",
-  "feedfacf",
-  "bebafeca",
-  "bfbafeca",
+const MACH_O_FORMATS = new Map([
+  ["feedface", { littleEndian: false, wide: false, universal: false }],
+  ["feedfacf", { littleEndian: false, wide: true, universal: false }],
+  ["cefaedfe", { littleEndian: true, wide: false, universal: false }],
+  ["cffaedfe", { littleEndian: true, wide: true, universal: false }],
+  ["cafebabe", { littleEndian: false, wide: false, universal: true }],
+  ["cafebabf", { littleEndian: false, wide: true, universal: true }],
+  ["bebafeca", { littleEndian: true, wide: false, universal: true }],
+  ["bfbafeca", { littleEndian: true, wide: true, universal: true }],
+]);
+
+// Keep the architecture names used in the reviewed inventories and receipts.
+const MACH_O_ARCHITECTURES = new Map([
+  ["7:3", "i386"],
+  ["1000007:3", "x86_64"],
+  ["1000007:8", "x86_64h"],
+  ["100000c:0", "arm64"],
+  ["100000c:1", "arm64"],
+  ["100000c:2", "arm64e"],
+  ["200000c:1", "arm64_32"],
 ]);
 
 export interface MacOSCodeInventoryEntry {
@@ -172,23 +183,71 @@ async function walk(
     if (!stat.isFile()) {
       throw new Error(`Unsupported app entry in macOS code inventory: ${path}`);
     }
-    if (!(await isMachO(path))) continue;
     const relativePath = inventoryPath(appPath, path);
+    const architectures = await machOArchitectures(path, relativePath, stat.size);
+    if (!architectures) continue;
     assertSignedCode(path, relativePath, verification);
     output.push({
       path: relativePath,
       kind: "mach-o",
-      architectures: machOArchitectures(path, relativePath),
+      architectures,
     });
   }
 }
 
-async function isMachO(path: string): Promise<boolean> {
+async function machOArchitectures(
+  path: string,
+  label: string,
+  size: number,
+): Promise<string[] | undefined> {
   const file = await open(path, "r");
   try {
-    const bytes = Buffer.alloc(4);
-    const { bytesRead } = await file.read(bytes, 0, bytes.length, 0);
-    return bytesRead === bytes.length && MACH_O_MAGICS.has(bytes.toString("hex"));
+    const header = Buffer.alloc(12);
+    const { bytesRead } = await file.read(header, 0, header.length, 0);
+    if (bytesRead < 4) return;
+    const format = MACH_O_FORMATS.get(header.toString("hex", 0, 4));
+    if (!format) return;
+    const invalid = () => new Error(`Invalid or unsupported Mach-O architecture inventory for ${label}`);
+    const uint32 = (bytes: Buffer, offset: number) => format.littleEndian
+      ? bytes.readUInt32LE(offset)
+      : bytes.readUInt32BE(offset);
+    const architecture = (bytes: Buffer, offset: number) => {
+      const cpuType = uint32(bytes, offset);
+      // The high byte of cpusubtype contains capability flags.
+      const cpuSubtype = uint32(bytes, offset + 4) & 0x00ff_ffff;
+      const name = MACH_O_ARCHITECTURES.get(`${cpuType.toString(16)}:${cpuSubtype}`);
+      if (!name) throw invalid();
+      return name;
+    };
+    if (!format.universal) {
+      if (bytesRead !== header.length || size < (format.wide ? 32 : 28)) throw invalid();
+      return [architecture(header, 4)];
+    }
+
+    if (bytesRead < 8) throw invalid();
+    const count = uint32(header, 4);
+    const entrySize = format.wide ? 32 : 20;
+    const tableEnd = 8 + count * entrySize;
+    if (count === 0 || count > MACH_O_ARCHITECTURES.size || tableEnd > size) throw invalid();
+
+    const entries = Buffer.alloc(count * entrySize);
+    if ((await file.read(entries, 0, entries.length, 8)).bytesRead !== entries.length) throw invalid();
+    const sliceField = (offset: number) => {
+      if (!format.wide) return BigInt(uint32(entries, offset));
+      return format.littleEndian ? entries.readBigUInt64LE(offset) : entries.readBigUInt64BE(offset);
+    };
+    const names = new Set<string>();
+    for (let offset = 0; offset < entries.length; offset += entrySize) {
+      const name = architecture(entries, offset);
+      const sliceOffset = sliceField(offset + 8);
+      const sliceSize = sliceField(offset + (format.wide ? 16 : 12));
+      if (
+        names.has(name) || sliceOffset < BigInt(tableEnd) || sliceSize < 28n ||
+        sliceOffset + sliceSize > BigInt(size)
+      ) throw invalid();
+      names.add(name);
+    }
+    return [...names].sort(compareStrings);
   } finally {
     await file.close();
   }
@@ -225,33 +284,6 @@ function assertSignedCode(
       ).toString("utf8").trim()}`,
     );
   }
-}
-
-function machOArchitectures(path: string, label: string): string[] {
-  const result = Bun.spawnSync([MACOS_PACKAGING_EXECUTABLES.lipo, "-archs", path], {
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `Cannot inspect macOS code architectures for ${label}: ${Buffer.from(
-        result.stderr,
-      ).toString("utf8").trim()}`,
-    );
-  }
-  const architectures = Buffer.from(result.stdout)
-    .toString("utf8")
-    .trim()
-    .split(/\s+/u)
-    .filter(Boolean)
-    .sort(compareStrings);
-  if (
-    architectures.length === 0 ||
-    new Set(architectures).size !== architectures.length
-  ) {
-    throw new Error(`Invalid macOS code architecture inventory for ${label}`);
-  }
-  return architectures;
 }
 
 function inventoryPath(appPath: string, path: string): string {
